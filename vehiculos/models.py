@@ -46,7 +46,8 @@ class Perfil(models.Model):
 
     class Meta:
         db_table_comment = "Perfiles de usuario, roles y niveles de acceso del sistema."
-
+        verbose_name = 'perfil'
+        verbose_name_plural = 'perfiles'
 
 # 2. Modelo Del Rol Administrador
 class Administrador(models.Model):
@@ -58,7 +59,8 @@ class Administrador(models.Model):
 
     class Meta:
         db_table_comment = "Registro de usuarios con rol de administrador."
-
+        verbose_name = 'administrador'
+        verbose_name_plural = 'administradores'
 
 # 3. Modelo Del Rol Supervisor
 class Supervisor(models.Model):
@@ -71,7 +73,8 @@ class Supervisor(models.Model):
 
     class Meta:
         db_table_comment = "Registro de usuarios con rol de supervisor."
-
+        verbose_name = 'supervisor'
+        verbose_name_plural = 'supervisores'
 
 # 4. Cliente que va al Taller De Mecánica Automotriz (Antes Actor)
 class Cliente(models.Model):
@@ -86,6 +89,8 @@ class Cliente(models.Model):
 
     class Meta:
         db_table_comment = "Clientes y actores asociados a vehículos y operaciones."
+        verbose_name = 'cliente'
+        verbose_name_plural = 'clientes'
 
 
 # 5. Modelo Principal sobre los Vehiculos
@@ -102,6 +107,8 @@ class Vehiculos(models.Model):
 
     class Meta:
         db_table_comment = "Entidad principal de vehículos registrados en el sistema."
+        verbose_name = 'vehiculo'
+        verbose_name_plural = 'vehiculos'
 
 
 # 6. Estados de flota y mantenimiento
@@ -132,6 +139,8 @@ class Gestion(models.Model):
 
     class Meta:
         db_table_comment = "Gestión global de flotas y asignaciones."
+        verbose_name = 'gestión'
+        verbose_name_plural = 'gestiones'
 
 
 # 8. Operaciones de vehículos y servicios
@@ -155,6 +164,8 @@ class Operacion(models.Model):
 
     class Meta:
         db_table_comment = "Operaciones de uso, mantención y reparación de vehículos."
+        verbose_name = 'operación'
+        verbose_name_plural = 'operaciones'
 
 
 # 9. Registros de datos y telemetría
@@ -261,7 +272,8 @@ class Indicador(models.Model):
 
     class Meta:
         db_table_comment = "Indicadores clave de gestión (KPIs)."
-
+        verbose_name = 'indicador'
+        verbose_name_plural = 'indicadores'
 
 # 16. Análisis de tendencias
 class Tendencias(models.Model):
@@ -290,7 +302,8 @@ class Actividad(models.Model):
 
     class Meta:
         db_table_comment = "Bitácora de auditoría y actividad del sistema."
-
+        verbose_name = 'actividad'
+        verbose_name_plural = 'actividades'
 
 # 18. Información pública
 class Publica(models.Model):

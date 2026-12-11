@@ -182,6 +182,13 @@ urlpatterns = [
     path('vehiculos/<str:pk>/cambiar-estado/', views.CambiarVehiculosHabilitadoView.as_view(), name='cambiar_vehiculos_habilitado'),
     path('vehiculos/<str:pk>/eliminar/', views.VehiculosDeleteView.as_view(), name='eliminar_vehiculo'),
 
+    # --- GRUPOS (Permisos y Roles) ---
+    path('grupos/listar/', views.ListadoGrupos.as_view(), name='listar_grupos'),
+    path('grupos/crear/', views.CrearGrupo.as_view(), name='crear_grupo'),
+    path('grupos/<int:pk>/detalle/', views.DetalleGrupo.as_view(), name='detalle_grupo'),
+    path('grupos/<int:pk>/editar/', views.ActualizarGrupo.as_view(), name='editar_grupo'),
+    path('grupos/<int:pk>/eliminar/', views.EliminarGrupo.as_view(), name='eliminar_grupo'),
+
     # --- Rutas DRF aisladas bajo /api/ ---
     path('api/', include(enrutador.urls)),
 ]

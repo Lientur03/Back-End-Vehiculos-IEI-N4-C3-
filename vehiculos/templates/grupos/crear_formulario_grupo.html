@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}Crear Grupo - Sistema Vehículos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-3">
+    <div class="col-12 col-lg-10">
+        <div class="card shadow-sm border-0 border-start border-success border-4">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Crear Grupo</h1>
+                        <p class="text-muted small mb-0">
+                            Define el nombre del grupo, sus permisos y los usuarios asignados.
+                        </p>
+                    </div>
+                    <a href="{% url 'listar_grupos' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>Volver al listado
+                    </a>
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <!-- Nombre -->
+                    <div class="mb-4">
+                        <label for="{{ form.name.id_for_label }}" class="form-label fw-semibold">
+                            {{ form.name.label }}
+                        </label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="text-danger small mt-1">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Permisos -->
+                    <div class="mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                            <label class="form-label fw-semibold mb-0">{{ form.permissions.label }}</label>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-grupo-accion="marcar" data-target="contenedor-permisos">
+                                    Marcar todos
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" data-grupo-accion="desmarcar" data-target="contenedor-permisos">
+                                    Desmarcar todos
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="contenedor-permisos" class="border rounded bg-light p-3" style="max-height: 360px; overflow-y: auto;">
+                            {{ form.permissions }}
+                        </div>
+                        {% if form.permissions.errors %}
+                            <div class="text-danger small mt-1">{{ form.permissions.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Usuarios -->
+                    <div class="mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                            <label class="form-label fw-semibold mb-0">{{ form.usuarios.label }}</label>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-grupo-accion="marcar" data-target="contenedor-usuarios">
+                                    Marcar todos
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" data-grupo-accion="desmarcar" data-target="contenedor-usuarios">
+                                    Desmarcar todos
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="contenedor-usuarios" class="border rounded bg-light p-3" style="max-height: 220px; overflow-y: auto;">
+                            {{ form.usuarios }}
+                        </div>
+                        {% if form.usuarios.errors %}
+                            <div class="text-danger small mt-1">{{ form.usuarios.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-lg me-1"></i>Guardar grupo
+                        </button>
+                        <a href="{% url 'listar_grupos' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("form input[type='text'], form input[type='search'], form select").forEach(function (el) {
+        if (!el.classList.contains("form-control") && !el.classList.contains("form-select")) {
+            el.classList.add("form-control");
+        }
+    });
+
+    document.querySelectorAll("#contenedor-permisos ul, #contenedor-usuarios ul").forEach(function (ul) {
+        ul.classList.add("list-unstyled", "mb-0");
+    });
+
+    document.querySelectorAll("#contenedor-permisos li, #contenedor-usuarios li").forEach(function (li) {
+        li.classList.add("form-check", "bg-white", "border", "rounded", "px-3", "py-2", "mb-2");
+        const cb = li.querySelector("input[type='checkbox']");
+        const lbl = li.querySelector("label");
+        if (cb) {
+            cb.classList.add("form-check-input", "ms-0", "me-2");
+        }
+        if (lbl) {
+            lbl.classList.add("form-check-label", "small");
+        }
+    });
+
+    document.querySelectorAll("[data-grupo-accion]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const targetId = btn.getAttribute("data-target");
+            const accion = btn.getAttribute("data-grupo-accion");
+            const checked = accion === "marcar";
+            document.querySelectorAll("#" + targetId + " input[type='checkbox']").forEach(function (cb) {
+                cb.checked = checked;
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

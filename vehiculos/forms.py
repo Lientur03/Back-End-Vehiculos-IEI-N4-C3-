@@ -1,6 +1,8 @@
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import Group, Permission
+
 from .models import (
     Perfil, Administrador, Supervisor, Cliente, Vehiculos,
     Estado, Gestion, Operacion, Datos, Antecedentes,
@@ -280,3 +282,39 @@ class PrivadaForm(BaseBootstrapForm):
             "contenido_sensible": forms.Textarea(attrs={"placeholder": "Información restringida...", "rows": 4}),
             "perfil_autorizado": forms.Select(),
         }
+
+
+class FormularioGrupo(forms.ModelForm):
+    permissions = forms.ModelMultipleChoiceField(
+        queryset=Permission.objects.all(),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+        label="Permisos",
+    )
+    usuarios = forms.ModelMultipleChoiceField(
+        queryset=Usuario.objects.all(),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+        label="Usuarios",
+    )
+
+    class Meta:
+        model = Group
+        fields = ["name", "permissions"]
+        widgets = {
+            "name": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "Ej: Administrador, Lector, Asistente...",
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            self.fields["usuarios"].initial = self.instance.user_set.all()
+
+    def save(self, commit=True):
+        grupo = super().save(commit=commit)
+        if commit:
+            grupo.user_set.set(self.cleaned_data["usuarios"])
+        return grupo
